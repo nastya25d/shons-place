@@ -47,6 +47,42 @@ html{scroll-behavior:smooth}
 .hero-toggle:hover{background:rgba(11,11,11,0.8)}
 #gallery-single:not([hidden]){display:flex}
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XLPVN6HPB6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XLPVN6HPB6');
+
+  (function () {
+    function where(el) {
+      if (el.closest('header, nav')) return 'header';
+      if (el.closest('footer')) return 'footer';
+      if (el.closest('#top')) return 'hero';
+      var p = el;
+      while (p && p !== document.body) {
+        if (getComputedStyle(p).position === 'fixed') return 'floating';
+        p = p.parentElement;
+      }
+      return 'other';
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var name = null;
+      if (/^tel:/i.test(href)) name = 'click_call';
+      else if (/wa\.me|whatsapp|wa\.link/i.test(href)) name = 'click_whatsapp';
+      else if (/smartor\.co\.il/i.test(href)) name = 'click_booking';
+      if (!name) return;
+      gtag('event', name, {
+        link_location: where(a),
+        link_text: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0, 60),
+        transport_type: 'beacon'
+      });
+    }, true);
+  })();
+</script>
 </head>
 <body>
 <div dir="rtl" style="background: #0B0B0B; color: #EDE6D6; font-family: 'Heebo', system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh">
